@@ -420,7 +420,8 @@
       });
       function line(r) {
         var date = isTBA(r.date) ? tbaChip("To be announced") : esc(r.date);
-        return esc(r.label) + ": " + date + (isBlank(r.note) ? "" : " " + esc(r.note));
+        var old = isBlank(r.old_date) ? "" : "<del>" + esc(r.old_date) + "</del> ";
+        return esc(r.label) + ": " + old + date + (isBlank(r.note) ? "" : " " + esc(r.note));
       }
       el.innerHTML = '<div class="deadlines">' + order.map(function (g) {
         if (g === "") {

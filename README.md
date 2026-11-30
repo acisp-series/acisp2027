@@ -44,7 +44,7 @@ announced” marker automatically.
 | File | Shows up on | Columns |
 | ---- | ----------- | ------- |
 | `config.csv` | Everywhere (title bar, hero, footer, venue) | `key,value` — see below |
-| `dates.csv` | Home, Call for Papers | `label,date,struck,highlight,note` |
+| `dates.csv` | Home, Call for Papers | `group,label,date,note,old_date` |
 | `committee.csv` | Committee | `group,name,affiliation,url,aff_url` |
 | `pc.csv` | Program Committee | `name,affiliation` |
 | `speakers.csv` | Invited Speakers | `name,affiliation,title,abstract,bio,photo,schedule,url` |
@@ -69,8 +69,9 @@ announced” marker automatically.
 
 ### Column tips
 
-- **`dates.csv`** — set `struck` to `yes` to strike through a passed deadline;
-  set `highlight` to `yes` to emphasise a row (used for the conference row).
+- **`dates.csv`** — rows with the same `group` are listed together under that
+  heading. For an extended deadline, put the new date in `date` and the original
+  in `old_date`; the original is shown struck through before the new one.
 - **`committee.csv`** — the `group` column both labels and groups people
   (e.g. `General Chairs`). Groups appear in the order they first appear in the
   file. `url` links the person, `aff_url` links the affiliation. Repeat a group
