@@ -465,6 +465,12 @@
         el.innerHTML = '<p class="empty-note">The Program Committee will be announced closer to the submission deadline.</p>';
         return;
       }
+      // Alphabetical by surname (the last word of the name), then by full name.
+      function surname(name) { var w = name.split(/\s+/); return w[w.length - 1]; }
+      real.sort(function (a, b) {
+        return surname(a.name).localeCompare(surname(b.name), "en", { sensitivity: "base" }) ||
+          a.name.localeCompare(b.name, "en", { sensitivity: "base" });
+      });
       var items = real.map(function (r) {
         return '<li><span class="person__name">' + esc(r.name) + "</span>" +
           (isBlank(r.affiliation) ? "" : '<span class="person__aff">' + esc(r.affiliation) + "</span>") + "</li>";

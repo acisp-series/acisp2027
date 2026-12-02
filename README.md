@@ -76,8 +76,9 @@ announced” marker automatically.
   (e.g. `General Chairs`). Groups appear in the order they first appear in the
   file. `url` links the person, `aff_url` links the affiliation. Repeat a group
   name across rows to add more people to it.
-- **`pc.csv`** — one member per row. While it only contains `To be announced`,
-  the page shows a “will be announced” note instead of the list.
+- **`pc.csv`** — one member per row, in any order: the page lists members
+  alphabetically by surname (the last word of `name`). While it only contains
+  `To be announced`, the page shows a “will be announced” note instead of the list.
 - **`speakers.csv`** — `abstract` and `bio` may contain HTML (e.g. `<em>`).
   `photo` is a path such as `img/keynotes/jane.jpg`; leave it blank for an
   initials placeholder.
